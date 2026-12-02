@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this research note and accompanying verification code."
+title: "Finite-step monotonicity of the record-count Fano factor for random walks with a staying probability"
+type: software
+version: "0.1"
+date-released: 2026-12-02
+authors:
+  - family-names: Zhang
+    given-names: Jingkun
+    orcid: "https://orcid.org/0009-0002-5055-2527"
+    affiliation: Independent Researcher
+repository-code: "https://github.com/kiritozjk/record-count-fano-monotonicity"
+abstract: "We correct the fixed-length monotonicity assertion following Eq. (60) of Majumdar, Mounaix and Schehr (2021). When the starting record is counted, one step is the only positive-length exception to strict decrease in staying probability. When that record is excluded, one and two steps give strict increase, and every length of at least three steps gives nonmonotonicity with an interior global minimum. The analytic proof uses binomial thinning and known record moments. No external peer review or certified priority is claimed."
