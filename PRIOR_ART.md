@@ -1,0 +1,3 @@
+# Prior art
+
+2026-12-02: primary arXiv:2103.14062v2 PDF page 19 inspected, Eq. (60) and the fixed-N monotonicity statement; published DOI 10.1088/1751-8121/ac0a2f. Earlier record law and moments from Majumdar and Ziff (2008), arXiv:0806.0057. Bounded English searches for the exact title, authors, DOI, Fano factor, initial record and corrigendum did not identify the same classification. No exhaustive novelty certification. Correction of published assertion, not a listed conjecture. Full positive-step classification for including/excluding initial count; no uniqueness of interior minimum, no empirical climate validation or peer review.

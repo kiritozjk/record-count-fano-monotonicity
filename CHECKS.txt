@@ -1,0 +1,4 @@
+﻿R21 v0.1, 2026-12-02. Exact rational checks reproduced on Windows; finite corroboration only.
+
+Exact mixture/derivative checks: 279
+One-step counterexample, N=3 derivative and three endpoint values passed.

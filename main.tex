@@ -1,0 +1,117 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newcommand{\E}{\mathbb E}
+\title{Finite-step monotonicity of the record-count Fano factor\\for random walks with a staying probability}
+\author{Jingkun Zhang\\\small Independent Researcher\\\small ORCID: 0009-0002-5055-2527}
+\date{December 2, 2026 \quad Research note v0.1}
+\begin{document}
+\maketitle
+\begin{abstract}
+Majumdar, Mounaix and Schehr (2021) state after their Eq.~(60) that the record-count Fano factor decreases with the staying probability at fixed observation length. We exhibit a one-step exception and prove that it is the only positive-length exception when the initial record is counted. When the deterministic initial record is excluded, the factor instead increases for one or two steps and is nonmonotone for every length of at least three steps, with an interior global minimum. The proof uses the known record moments, binomial thinning and a uniform positive lower bound for the derivative numerator. The two conventions differ only in the denominator of the Fano factor.
+\end{abstract}
+\section{Setting and classification}
+Consider a walk starting at zero. Each independent increment is zero with probability \(p\), and with probability \(t=1-p\) has a continuous symmetric distribution. A new record is a strict upper record. Let \(R_N\) count records through step \(N\), including the initial record. Define
+\[
+ F_{\rm inc}(p)=\frac{\operatorname{Var}(R_N)}{\E R_N},\qquad
+ F_{\rm new}(p)=\frac{\operatorname{Var}(R_N-1)}{\E(R_N-1)}.
+\]
+The second is defined for \(N\geq1,\ p<1\). The initial count is deterministic, so the numerators agree. The first is defined also at \(p=1\), and is zero there. For \(N=0\) the first is identically zero and the second undefined.
+
+\begin{theorem}
+For \(N=1\), \(F_{\rm inc}\) increases up to \(p=3-2\sqrt2\) and then decreases. For every \(N\geq2\), \(F_{\rm inc}\) is strictly decreasing on \([0,1]\).
+For \(N=1,2\), \(F_{\rm new}\) is strictly increasing on \([0,1)\). For every \(N\geq3\), \(F_{\rm new}\) is nonmonotone and attains a global minimum at an interior point. No uniqueness of this minimum is asserted.
+\end{theorem}
+In particular, the fixed-\(N\) monotonicity statement following Eq.~(60) of \cite{mms} needs the qualification \(N\geq2\) for positive observation lengths. Their representative \(N=10\) plot is consistent with the corrected result. The second classification concerns a different counting convention.
+
+\section{Known moments and the counterexample}
+Write \(c_j=4^{-j}\binom{2j}{j}\) and \(a_j=(2j+1)c_j\). The ordinary continuous symmetric walk has mean record count \(a_j\) after \(j\) steps \cite{mz}. Removing zero increments preserves the strict records (including the initial record). The number \(J\) of moving steps has distribution \(\mathrm{Bin}(N,t)\). By the known second-moment formula \cite[Eq.~(56)]{mms}, with \(\mu=\E R_N\),
+\[
+ \mu=\E a_J,\qquad \E R_N^2=2(1+Nt)-\mu .
+\]
+Thus, regarding the factors temporarily as functions of \(t\),
+\begin{equation}\label{factors}
+ F_{\rm inc}=\frac{2(1+Nt)}{\mu}-1-\mu,\qquad
+ F_{\rm new}=\frac{2Nt}{\mu-1}-\mu-2.
+\end{equation}
+For one step \(R_1=1+\mathrm{Bernoulli}((1-p)/2)\), hence
+\[
+ F_{\rm inc}(p)=\frac{1-p^2}{2(3-p)},\quad
+ F_{\rm inc}(0)=\frac16,\quad
+ F_{\rm inc}(1/6)=\frac{35}{204}>\frac16.
+\]
+Its derivative has the sign of \(1-6p+p^2\), proving the first assertion. This counterexample does not depend on the jump law within the stated class.
+
+\section{Uniform monotonicity with the initial record}
+Let \(N\geq2\), \(K\sim\mathrm{Bin}(N-1,t)\), \(x=(N-1)t\), and \(y=\E c_{K+1}>0\). Use the tilted expectation \(\E_w h(K)=\E[c_{K+1}h(K)]/y\). From the binomial differentiation identity and \(a_{j+1}-a_j=c_{j+1}\), we obtain
+\begin{equation}\label{ids}
+ \mu'=Ny,\quad \frac{\mu}{y}=2+2\E_w K+t,\quad
+ x-\E_w K=(1-t)\E_w\frac{K}{2K+1}.
+\end{equation}
+For the second identity write \(J=K+B\) with \(B\) independent Bernoulli\((t)\), and use \(a_j=2(j+1)c_{j+1}\). For the third, the binomial identity
+\((1-t)\E[Kc_K]=t\E[(N-1-K)c_{K+1}]\),
+combined with \(c_K-c_{K+1}=c_{K+1}/(2K+1)\), gives the formula. All identities extend to the endpoints by continuity.
+
+Differentiating \eqref{factors}, the sign of \(F_{\rm inc}'(t)\) is the sign of
+\begin{align}
+ D&=2\mu/y-2(1+Nt)-\mu^2\nonumber\\
+  &=2+2x-4(1-t)\E_w[K/(2K+1)]-\mu^2.\label{D}
+\end{align}
+We first establish \(a_j^2\leq1+4j/3\). It holds at zero, and
+\(a_{j+1}/a_j=(2j+3)/(2j+2)\); the induction follows from
+\[
+ (4j+7)(2j+2)^2-(4j+3)(2j+3)^2=1.
+\]
+Consequently \(\mu^2\leq\E a_J^2\leq1+4Nt/3\). Also \(\E_wK\leq x\) by \eqref{ids}. On nonnegative integers \(K/(2K+1)\leq K/3\), and the function \(z/(2z+1)\) is increasing and concave on \([0,\infty)\). Therefore
+\[
+ \E_w[K/(2K+1)]\leq\min\{x/3,x/(2x+1)\}.
+\]
+If \(0\leq x\leq1\), substitution in \eqref{D} and \(t\leq x\) give
+\[
+ D\geq1-2x/3+4t(x-1)/3
+ \geq1-2x+4x^2/3\geq1/4 .
+\]
+If \(x\geq1\), the other bound gives
+\[
+ D\geq1+2x/3-\frac{4x}{2x+1}
+       +4t\left(\frac{x}{2x+1}-\frac13\right).
+\]
+The bracket is nonnegative. The preceding expression independent of \(t\) is increasing for \(x\geq1\) and equals \(1/3\) at \(x=1\). This proves \(D>0\) throughout, and strict decrease in \(p=1-t\) follows.
+
+\section{Excluding the initial record}
+As \(t\downarrow0\), the binomial expansion gives
+\[
+ \mu=1+\frac N2t-\frac{N(N-1)}{16}t^2+O_N(t^3),
+ \qquad F_{\rm new}=1-\frac t2+O_N(t^2).
+\]
+For \(N=1\), \(F_{\rm new}=1-t/2\). For \(N=2\), \(\mu=1+t-t^2/8\) and
+\[
+ F_{\rm new}'(t)=\frac{32}{(8-t)^2}-1+\frac t4.
+\]
+This derivative increases with \(t\) but at \(1\) equals \(-19/196\). For \(N=3\), the values at \(t=1\) are \(\mu=35/16\) and \(\mu'=15/16\), giving
+\(F_{\rm new}'(1)=729/5776>0\).
+Its initial negative slope and positive terminal slope guarantee an interior global minimum on the continuous extension to \([0,1]\).
+
+For \(N\geq4\), \(F_{\rm new}(1)>1\) in the variable \(t\) is equivalent to
+\((a_N+1)^2<2N+4\). For \(N=4,5,6\), the respective differences are\[\frac{359}{16384},\quad\frac{16903}{65536},\quad\frac{560487}{1048576}.\] For \(N\geq7\), use \(a_N^2\leq1+4N/3\) and
+\(\sqrt{1+4N/3}<1+N/3\). This gives the strict inequality for all these lengths. Since \(F_{\rm new}\) dips below its limiting value \(1\) near \(t=0\) and exceeds \(1\) at \(t=1\), a global minimum is attained in the interior. Changing back to \(p\) completes the classification.
+
+\section{Verification and scope}
+The accompanying Python script computes the full distribution of \(R_N\) by mixing the known ordinary-walk record distribution \cite{mz} with a binomial number of moving steps. In 279 exact rational cases (\(2\leq N\leq32\), \(t=0,1/8,\ldots,1\)), it checks normalization, both moments, the tilted identities and the uniform bound \(D\geq1/4\), and separately checks the one-step counterexample and the three-step endpoint derivative. The finite checks corroborate but do not replace the proof.
+
+This is a correction and extension of a published assertion, not an author-listed open conjecture. The ordinary record distribution, moments, and thinning representation are credited to earlier work. Bounded English searches for the source title, Fano factor, initial-record convention and corrigenda did not locate this classification; they do not certify priority. The result uses independent symmetric continuous nonzero jumps, not the general temporally dependent or asymmetric case. No empirical precipitation validation or external peer review is claimed. Astra generated the initial handoff and ChatGPT independently reviewed the proof, checked the computations and prepared the manuscript; AI systems are not scholarly authors.
+\begin{thebibliography}{9}
+\bibitem{mms} S. N. Majumdar, P. Mounaix, G. Schehr.
+Universal record statistics for random walks and L\'evy flights with a nonzero staying probability.
+\emph{J. Phys. A: Math. Theor.} 54 (2021), 315002.
+\url{https://doi.org/10.1088/1751-8121/ac0a2f}. Eq.~(56)--(60).
+\bibitem{mz} S. N. Majumdar, R. M. Ziff.
+Universal record statistics of random walks and L\'evy flights.
+\emph{Phys. Rev. Lett.} 101 (2008), 050601.
+\url{https://arxiv.org/abs/0806.0057}.
+\end{thebibliography}
+\end{document}
